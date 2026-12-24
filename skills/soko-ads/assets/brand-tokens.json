@@ -1,0 +1,87 @@
+{
+  "brand": "Soko",
+  "verified": "2026-12-25",
+  "sources": {
+    "site": "https://getsoko.co",
+    "pricing": "https://getsoko.co/pricing",
+    "shops": "https://<shop>.sokoshops.co",
+    "logo_origin": "https://getsoko.co/soko-mark.png"
+  },
+  "mark": {
+    "file": "assets/soko-mark.png",
+    "alt": "Soko",
+    "wordmark": "Soko — set in Pacifico as in the official lockup",
+    "clearspace": ">= 0.25 x mark height on all sides",
+    "minHeightPx": 32,
+    "rules": [
+      "Never redraw, recolour, stretch, rotate or crop the mark",
+      "Use the supplied PNG; keep it on calm dark or light fields",
+      "Pair mark + Pacifico wordmark in the lockup; do not set the wordmark in another face"
+    ]
+  },
+  "colors": {
+    "dark": {
+      "bg": "#0b100c",
+      "panel": "#141b15",
+      "panelRaised": "#1e2b1a",
+      "brandGreen": "#63b968",
+      "lime": "#a3e635",
+      "whatsapp": "#25d366",
+      "white": "#f7f9f4",
+      "muted": "#9aa79b",
+      "line": "rgba(247,249,244,0.14)"
+    },
+    "light": {
+      "paper": "#f5f1ea",
+      "ink": "#17130e",
+      "muted": "#6b665e"
+    },
+    "themeSamples": [
+      { "name": "Vogue", "bg": "#f5f1ea", "fg": "#17130e", "use": "Fashion & beauty" },
+      { "name": "Circuit", "bg": "#101318", "fg": "#7dd3fc", "use": "Phones & gadgets" },
+      { "name": "Feast", "bg": "#2b0a12", "fg": "#ffb347", "use": "Food & takeaways" }
+    ],
+    "rules": [
+      "Lime #a3e635 is the single accent: one accent word per headline, CTA pills, progress strokes",
+      "WhatsApp green only for WhatsApp UI / order moments",
+      "Contrast >= 4.5:1 body text, >= 3:1 large headlines",
+      "Never put lime text on white/paper"
+    ]
+  },
+  "fonts": {
+    "body": { "family": "Inter", "weights": [400, 600, 700, 800, 900], "package": "@remotion/google-fonts/Inter" },
+    "headline": { "family": "Montserrat", "weights": [600, 700, 800], "package": "@remotion/google-fonts/Montserrat" },
+    "wordmark": { "family": "Pacifico", "weights": [400], "package": "@remotion/google-fonts/Pacifico", "use": "Soko wordmark only" }
+  },
+  "voice": {
+    "tagline": "Sell Without the Chaos",
+    "headline": "Your Business Online. In Minutes.",
+    "platformCta": "Start Selling",
+    "platformUrl": "getsoko.co",
+    "shopCta": "Order on WhatsApp",
+    "traits": ["plain-spoken", "concrete", "confident", "warm", "no hype"],
+    "bannedInFrames": ["emojis", "sparkles", "stars", "unverified numbers", "fake urgency"]
+  },
+  "formats": {
+    "video": [
+      { "name": "vertical", "width": 1080, "height": 1920, "use": "TikTok, Reels, Shorts, Status" },
+      { "name": "square", "width": 1080, "height": 1080, "use": "Feed" },
+      { "name": "landscape", "width": 1920, "height": 1080, "use": "YouTube, web, presentations" }
+    ],
+    "static": [
+      { "name": "feed-square", "width": 1080, "height": 1080 },
+      { "name": "feed-portrait", "width": 1080, "height": 1350 },
+      { "name": "story", "width": 1080, "height": 1920 },
+      { "name": "link-card", "width": 1200, "height": 630 }
+    ],
+    "fps": 30,
+    "durations": [6, 10, 15, 20, 30],
+    "safeAreaVertical": { "sidePx": 76, "topPx": 180, "bottomPx": 320 }
+  },
+  "audio": {
+    "codec": "AAC 48 kHz stereo",
+    "targetLufs": -14,
+    "truePeakDbtp": -1.5,
+    "note": "Social feeds target -14 LUFS integrated; -16 is acceptable for web/embedded cuts."
+  }
+}
