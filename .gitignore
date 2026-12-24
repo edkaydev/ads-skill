@@ -1,0 +1,21 @@
+# dependencies / build output
+node_modules/
+out/
+dist/
+build/
+
+# rendered media (team output should not be committed)
+deliverables/
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+
+# local tooling
+.DS_Store
+Thumbs.db
+.chrome-*/
+*.log
+.env
+.env.*
