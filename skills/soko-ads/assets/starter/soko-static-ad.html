@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Soko static ad — starter</title>
+<!--
+  SOKO STATIC AD STARTER — 1080×1350 (4:5 feed).
+  Pick a variant by setting data-variant on <body>: "statement" or "product".
+  Keep ./soko-mark.png next to this file (copy from skills/soko-ads/assets/soko-mark.png).
+  Render at exact pixel size with headless Chrome (see references/static-ads.md):
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu \
+      --hide-scrollbars --force-device-scale-factor=1 --window-size=1080,1350 \
+      --screenshot="$PWD/out.png" "file://$PWD/soko-static-ad.html"
+  Other canvases: change --window-size AND the .ad width/height below (same pixel values).
+  Facts (prices, offers, claims) must come from the brief or references/facts.md.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Montserrat:wght@600;700;800&family=Pacifico&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0b100c;
+    --panel: #141b15;
+    --panel-raised: #1e2b1a;
+    --brand: #63b968;
+    --lime: #a3e635;
+    --wa: #25d366;
+    --white: #f7f9f4;
+    --muted: #9aa79b;
+    --line: rgba(247, 249, 244, 0.14);
+    --ink: #0b100c;
+    --montserrat: "Montserrat", "Inter", Arial, sans-serif;
+    --inter: "Inter", Arial, sans-serif;
+    --pacifico: "Pacifico", cursive;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #000; }
+  body { font-family: var(--inter); -webkit-font-smoothing: antialiased; }
+
+  .ad {
+    position: relative;
+    width: 1080px;
+    height: 1350px;
+    overflow: hidden;
+    background:
+      radial-gradient(900px 700px at 78% 18%, rgba(99, 185, 104, 0.20) 0%, rgba(11, 16, 12, 0) 62%),
+      radial-gradient(800px 700px at 12% 88%, rgba(163, 230, 53, 0.10) 0%, rgba(11, 16, 12, 0) 60%),
+      var(--bg);
+    color: var(--white);
+    padding: 60px 64px 58px;
+    display: flex;
+    flex-direction: column;
+  }
+  /* faint dot-grid texture */
+  .ad::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(247, 249, 244, 0.10) 1.4px, transparent 1.5px);
+    background-size: 36px 36px;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .ad > * { position: relative; z-index: 1; }
+
+  /* ---------- Top bar ---------- */
+  .topbar { display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand img { width: 58px; height: 58px; display: block; }
+  .brand .word { font-family: var(--pacifico); font-size: 46px; line-height: 1; color: var(--white); }
+  .zone {
+    font-family: var(--montserrat);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    padding: 12px 22px;
+  }
+
+  /* ---------- Shared type ---------- */
+  .eyebrow {
+    font-family: var(--montserrat);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--lime);
+  }
+  .headline {
+    font-family: var(--montserrat);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 0.98;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .accent { color: var(--lime); }
+  .sub { font-size: 32px; line-height: 1.42; color: var(--muted); font-weight: 500; }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--lime);
+    color: var(--ink);
+    font-family: var(--montserrat);
+    font-weight: 800;
+    font-size: 34px;
+    letter-spacing: -0.01em;
+    padding: 20px 40px;
+    border-radius: 999px;
+    box-shadow: 0 0 46px rgba(163, 230, 53, 0.35);
+    white-space: nowrap;
+  }
+  .pill svg { width: 30px; height: 30px; flex: none; }
+  .cta-row { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+  .url { font-family: var(--montserrat); font-weight: 800; font-size: 34px; color: var(--lime); letter-spacing: -0.01em; }
+  .tagline { font-family: var(--montserrat); font-weight: 600; font-size: 24px; color: var(--muted); margin-top: 14px; }
+
+  /* ---------- Statement variant ---------- */
+  .statement { display: none; flex: 1; flex-direction: column; }
+  body[data-variant="statement"] .statement { display: flex; }
+  body[data-variant="statement"] .product { display: none; }
+
+  .statement .headline { font-size: 122px; margin-top: 86px; max-width: 920px; }
+  .statement .sub { margin-top: 30px; max-width: 720px; }
+
+  .bubbles { position: relative; flex: 1; min-height: 250px; margin-top: 16px; }
+  .bubble {
+    position: absolute;
+    background: #20291f;
+    border: 1.5px solid var(--line);
+    color: var(--white);
+    font-family: var(--montserrat);
+    font-weight: 700;
+    font-size: 28px;
+    padding: 15px 24px;
+    border-radius: 22px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+    white-space: nowrap;
+  }
+  .bubble:nth-child(1) { left: 2%; top: 6%; transform: rotate(-4deg); }
+  .bubble:nth-child(2) { left: 36%; top: 26%; transform: rotate(3deg); background: #26321f; border-color: rgba(163, 230, 53, 0.35); }
+  .bubble:nth-child(3) { left: 8%; top: 44%; transform: rotate(2deg); }
+  .bubble:nth-child(4) { left: 54%; top: 50%; transform: rotate(-3deg); background: #26321f; border-color: rgba(163, 230, 53, 0.35); }
+  .bubble:nth-child(5) { left: 24%; top: 70%; transform: rotate(3deg); }
+
+  .statement .foot { border-top: 1.5px solid var(--line); padding-top: 34px; }
+
+  /* ---------- Product variant ---------- */
+  .product { display: none; flex: 1; flex-direction: column; }
+  body[data-variant="product"] .product { display: flex; }
+
+  .product .stage { display: flex; gap: 40px; align-items: center; flex: 1; margin-top: 40px; }
+  .product .info { flex: 1.05; min-width: 0; }
+  .product .headline { font-size: 92px; max-width: 520px; }
+  .product .price {
+    display: inline-block;
+    margin-top: 34px;
+    background: var(--lime);
+    color: var(--ink);
+    font-family: var(--montserrat);
+    font-weight: 800;
+    font-size: 58px;
+    letter-spacing: -0.02em;
+    padding: 12px 30px 16px;
+    border-radius: 22px;
+    transform: rotate(-2deg);
+    box-shadow: 0 0 40px rgba(163, 230, 53, 0.30);
+  }
+  .product .sub { margin-top: 30px; max-width: 470px; font-size: 29px; }
+
+  .product .shot {
+    position: relative;
+    flex: 0.95;
+    height: 640px;
+    border-radius: 36px;
+    overflow: hidden;
+    border: 1.5px solid var(--line);
+    background:
+      radial-gradient(circle at 50% 38%, rgba(163, 230, 53, 0.28) 0%, rgba(20, 27, 21, 0) 68%),
+      var(--panel);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .product .shot img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .product .shot .fallback {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    font-family: var(--montserrat); font-weight: 700; font-size: 24px; color: var(--muted);
+    padding: 40px;
+  }
+  .product .foot { border-top: 1.5px solid var(--line); padding-top: 34px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .product .foot .left { min-width: 0; }
+  .product .shopline { font-family: var(--montserrat); font-weight: 700; font-size: 26px; color: var(--white); margin-top: 14px; }
+  .product .shopline span { color: var(--muted); font-weight: 600; }
+  .product .powered { font-family: var(--montserrat); font-weight: 600; font-size: 20px; color: var(--muted); display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+  .product .powered img { width: 30px; height: 30px; }
+</style>
+</head>
+
+<body data-variant="statement">
+
+  <!-- ============================ VARIANT A · STATEMENT ============================ -->
+  <main class="ad statement" aria-label="Soko ad">
+    <header class="topbar">
+      <div class="brand"><img src="./soko-mark.png" alt="Soko" /><span class="word">Soko</span></div>
+      <div class="zone">For sellers</div>
+    </header>
+
+    <h1 class="headline">Stop saying<br /><span class="accent">“inbox for price.”</span></h1>
+    <p class="sub">Put your whole shop online in minutes. Orders land on WhatsApp, already written out.</p>
+
+    <div class="bubbles" aria-hidden="true">
+      <span class="bubble">Price?</span>
+      <span class="bubble">Is this available?</span>
+      <span class="bubble">Send pic</span>
+      <span class="bubble">Last price?</span>
+      <span class="bubble">Do you deliver?</span>
+    </div>
+
+    <footer class="foot">
+      <div class="cta-row">
+        <span class="pill">Start Selling
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+        <span class="url">getsoko.co</span>
+      </div>
+      <p class="tagline">2 months free · No activation fee · 0% commission — Sell Without the Chaos</p>
+    </footer>
+  </main>
+
+  <!-- ============================ VARIANT B · PRODUCT ============================== -->
+  <main class="ad product" aria-label="Soko shop ad">
+    <header class="topbar">
+      <div class="brand"><img src="./soko-mark.png" alt="Soko" /><span class="word">Soko</span></div>
+      <div class="zone">Order on WhatsApp</div>
+    </header>
+
+    <section class="stage">
+      <div class="info">
+        <p class="eyebrow">Fresh today</p>
+        <h1 class="headline" style="margin-top: 22px;">Wings<br />Platter</h1>
+        <div class="price">UGX 35,000</div>
+        <p class="sub">Crispy, saucy and packed hot. Tap the link, add to cart, send your order on WhatsApp.</p>
+      </div>
+      <div class="shot">
+        <div class="fallback">Product photo<br />(replace ./product.jpg)</div>
+        <img src="./product.jpg" alt="Wings Platter" onerror="this.style.display='none'" />
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="left">
+        <div class="cta-row">
+          <span class="pill">Order on WhatsApp
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+        <!-- Replace with the real shop link (e.g. your-shop.sokoshops.co) -->
+        <p class="shopline">your-shop.sokoshops.co</p>
+      </div>
+      <div class="powered"><img src="./soko-mark.png" alt="" />Powered by Soko</div>
+    </footer>
+  </main>
+
+</body>
+</html>
